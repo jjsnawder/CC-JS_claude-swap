@@ -1,5 +1,9 @@
 # Model routing layer (OPUS 5.5 orchestrator / Opus 5.5 execution)
 
+> **Correction 2026-12-21 (Jeremy): `deep` runs on OPUS at effort `xhigh`**, in every project. Any line below that
+> puts `deep` on Fable, or says it stays there, is history. It is an isolated fresh-context check with more effort,
+> not a different model from an Opus main: brief it adversarially ("try to refute X"), only for consequential work.
+
 > Imported by CLAUDE.md via @.claude/routing.md. Read alongside the WAT
 > instructions in the rest of CLAUDE.md. Adds only the model-cost dimension.
 >
@@ -27,7 +31,7 @@ judgment on an expensive one.
   passes — work with no code to write and no judgment call in it.
 - Discovery: the **HAIKU** `scout` subagent. Read-only lookups — which module
   owns a behaviour, which test covers it, whether a tool already exists.
-- Consequential verification: the **FABLE 5.2** `deep` subagent, isolated, at
+- Consequential verification: the OPUS `deep` subagent, isolated, at
   `high` effort. See §Verification: a *fresh-context* verifier, and since the
   main moved to Opus 5.5 also a *different-model* one.
 
@@ -40,7 +44,7 @@ path.
 - Run a known-good tool or the test suite, capture output → `chore` (Sonnet 5)
 - Change package code, write or fix a tool, make the tests pass → `tool-runner` (Opus 5.5)
 - Review a change before you commit → `review` (Opus 5.5)
-- Independent fresh-context check of consequential work → `deep` (Fable 5.2)
+- Independent fresh-context check of consequential work → `deep` (Opus, xhigh)
 - Decompose, sequence, synthesize, decide → inline, you (Opus 5.5)
 
 ### chore vs tool-runner — the one test
@@ -86,7 +90,7 @@ fully green suite.
   read/write paths, the account store layout, the switch/`run` launch logic, the
   `CLAUDE_CONFIG_DIR` copy step (restic and the cross-sessions skill depend on
   that layout), or an upstream rebase with conflicts in those areas.
-- **`deep` stays on FABLE (5.2, `high`).** It was pinned there under Jeremy's
+- **[SUPERSEDED 2026-12-21: Opus @ `xhigh`, see the top note] `deep` stays on FABLE (5.2, `high`).** It was pinned there under Jeremy's
   **standing ruling (2026-08-17)** for Fable-main projects
   (`~/.claude/guides/project-scaffolding-scope.md` §Questions that ARE fair to
   ask). With an Opus 5.5 main it is now a different model from the main as well
@@ -192,7 +196,7 @@ orchestrator-owned; the worker-side rule is in every Bash-capable agent body.
 Main = Opus 5.5 via `.claude/settings.json` (exact ID `claude-opus-5-5`; the
 house convention is exact IDs, so each release is a deliberate step). Workers
 pinned per agent file (`tool-runner`/`review` = `claude-opus-5-5`, `chore` =
-`claude-sonnet-5`, `scout` = `haiku`, `deep` = `claude-fable-5-2` @ `high`).
+`claude-sonnet-5`, `scout` = `haiku`, `deep` = `opus` @ `xhigh`).
 **DO NOT set `CLAUDE_CODE_SUBAGENT_MODEL`** — it overrides frontmatter and
 collapses every worker onto one model. Confirm Opus 5.5 in the startup header;
 if the model picker says otherwise it overrides for that session only.

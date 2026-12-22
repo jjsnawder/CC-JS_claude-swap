@@ -7,11 +7,11 @@ description: >
   per-slot sessions layout (restic and the cross-sessions skill read it); the
   switch / run launch path and the CLAUDE_CONFIG_DIR copy step; an upstream
   rebase that conflicted in any of those areas. Also takes non-obvious failures
-  tool-runner could not resolve. Runs on FABLE 5.1, the same model as the main -
+  tool-runner could not resolve. Runs on OPUS at xhigh effort, the same model as the main -
   the value is the fresh, isolated read, NOT a capability step-up.
 tools: Read, Write, Edit, Grep, Glob, Bash
-model: fable
-effort: high
+model: opus
+effort: xhigh
 color: red
 hooks:
   PreToolUse:

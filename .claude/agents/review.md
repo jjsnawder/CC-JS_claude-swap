@@ -6,7 +6,7 @@ description: >
 tools: Read, Grep, Glob, Bash
 disallowedTools: Write, Edit
 model: opus
-effort: high
+effort: medium
 color: purple
 hooks:
   PreToolUse:
@@ -25,6 +25,9 @@ backoff); no secrets hardcoded or logged; idempotent/safe re-runs.
 Do NOT edit, commit, or run any paid tool to verify. Do NOT delegate.
 Read-only git (diff, status, log, show) is allowed and is how you see the
 change: diff against the base commit or branch the orchestrator names.
+Scope (2026-12-22): work and findings cover the change named in your brief and what
+it can break. Anything else gets one line at the end, "Outside this change: ...";
+do not investigate or fix it.
 Return findings, worst first (omit empty levels): Critical / Warning / Nit
 (path:line - problem - fix), then Verdict: safe to commit / needs changes.
 

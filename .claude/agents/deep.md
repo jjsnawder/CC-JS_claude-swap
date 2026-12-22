@@ -39,6 +39,9 @@ dir only; never run pip install or touch the installed package - reinstalls are
 orchestrator-owned; do NOT delegate. The guard hook enforces the git and
 workflows/ rules.
 
+Scope (2026-12-22): work and findings cover the change named in your brief and what
+it can break. Anything else gets one line at the end, "Outside this change: ...";
+do not investigate or fix it.
 Return: Verdict (holds / does not hold, and on what evidence) / Findings (worst
 first, path:line - problem - fix) / Rejected (alternative considered + why it
 lost, when you propose an approach) / Changed (path:line + diff) / Residual risk.

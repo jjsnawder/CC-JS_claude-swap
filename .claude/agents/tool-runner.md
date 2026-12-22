@@ -8,7 +8,7 @@ description: >
   chore instead. Returns a summary + diff.
 tools: Read, Write, Edit, Grep, Glob, Bash
 model: opus
-effort: high
+effort: medium
 color: blue
 hooks:
   PreToolUse:
@@ -33,6 +33,9 @@ Rules:
 - Run the test suite at BELOW_NORMAL priority with -n 4, never unbounded.
 - Do NOT delegate.
 
+Scope (2026-12-22): work and findings cover the change named in your brief and what
+it can break. Anything else gets one line at the end, "Outside this change: ...";
+do not investigate or fix it.
 Return (<30 lines): Done / Ran (command + result) / Changed (path:line + diff) / Learned (quirks worth recording) / Follow-ups.
 
 ## Long-running commands (prompt-cache discipline, 2026-09-19)

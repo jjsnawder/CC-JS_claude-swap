@@ -1,5 +1,9 @@
 # Model routing layer (OPUS 5.5 orchestrator / Opus 5.5 execution)
 
+> **Correction 2026-12-22 (Jeremy): Opus runs at effort `medium`**, the main and the workers (`tool-runner`, `review`,
+> `verify`); `deep` stays at `xhigh`. He raises a session himself; "workers at high" = pass effort high to that job's
+> agents. Any line below that puts Opus at `high` is history. Detail: ~/.claude/guides/model-defaults.md §1a.
+
 > **Correction 2026-12-21 (Jeremy): `deep` runs on OPUS at effort `xhigh`**, in every project. Any line below that
 > puts `deep` on Fable, or says it stays there, is history. It is an isolated fresh-context check with more effort,
 > not a different model from an Opus main: brief it adversarially ("try to refute X"), only for consequential work.

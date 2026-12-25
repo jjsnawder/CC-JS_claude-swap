@@ -6,6 +6,13 @@ import json
 import re
 import sys
 
+#: One shell word, quotes included, then `git <options> <verb>`. The options matter: without them
+#: `git -C <folder> commit` walked past this guard (2026-12-24). `merge-base` is a read.
+_WORD = r"""(?:"[^"]*"|'[^']*'|\\.|[^\s"'\\])+"""
+GIT_WRITE = re.compile(
+    r"\bgit(?:\.exe)?(?:\s+(?:(?:-C|--git-dir|--work-tree|--namespace)\s+" + _WORD + r"|-" + _WORD + r"))*"
+    r"\s+(?:commit|push|reset|rebase|revert|merge|tag|cherry-pick)(?![\w-])", re.IGNORECASE)
+
 try:
     data = json.load(sys.stdin)
 except Exception:
@@ -16,8 +23,7 @@ cmd = str(tool_input.get("command", ""))
 path = str(tool_input.get("file_path", ""))
 
 # 1) Block git history mutations from a subagent.
-if re.search(r"\bgit\s+(commit|push|reset|rebase|revert|merge|tag|cherry-pick)\b",
-             cmd, re.IGNORECASE):
+if GIT_WRITE.search(cmd):
     sys.stderr.write("Blocked: git history is orchestrator-owned. Return your diff instead.\n")
     sys.exit(2)
 

@@ -2,6 +2,8 @@
 
 # CC-JS_claude-swap — Agent Instructions
 
+**Find your way:** `docs/MAP.md` says what lives where; open it instead of guessing file names.
+
 > **STATUS (2026-11-02): LIVE FORK on upstream v0.29.0.** This repo is Jeremy's
 > **fork of [realiti4/claude-swap](https://github.com/realiti4/claude-swap)**
 > (`cswap`, the Claude Code multi-account switcher, MIT) plus the house WAT +
